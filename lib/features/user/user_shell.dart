@@ -90,7 +90,7 @@ class _UserShellState extends State<UserShell> {
     }
 
     return GlassNavigationShell(
-      appTitle: 'GlassPOS QR',
+      appTitle: 'EZ POS',
       roleLabel: 'Pengunjung',
       userName: widget.profile.fullName,
       items: items,

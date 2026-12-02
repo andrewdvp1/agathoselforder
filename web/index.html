@@ -5,30 +5,60 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Aplikasi Pemesanan & Kasir Berbasis QR Code dengan Xendit QRIS dan Supabase">
-  <meta name="theme-color" content="#0F172A">
+  <meta name="description" content="EZ POS — Aplikasi Pemesanan & Kasir Berbasis QR Code dengan Xendit QRIS dan Supabase">
+  <meta name="theme-color" content="#F36F21">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="GlassPOS QR">
+  <meta name="apple-mobile-web-app-title" content="EZ POS">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>GlassPOS QR — Self Order & Kasir QRIS</title>
+  <title>EZ POS — Self Order & Kasir QRIS</title>
   <link rel="manifest" href="manifest.json">
   <style>
     html, body {
-      background-color: #0F172A;
+      background-color: #F36F21;
       margin: 0;
       padding: 0;
       height: 100%;
     }
+    #ezpos-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #F36F21;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.28s ease-out;
+    }
+    #ezpos-splash span {
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      user-select: none;
+    }
   </style>
 </head>
 <body>
+  <div id="ezpos-splash"><span>EZPOS</span></div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('ezpos-splash');
+      if (splash) {
+        splash.style.opacity = '0';
+        setTimeout(function () {
+          if (splash.parentNode) splash.parentNode.removeChild(splash);
+        }, 300);
+      }
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

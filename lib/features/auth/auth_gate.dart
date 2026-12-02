@@ -27,11 +27,18 @@ class _AuthGateState extends State<AuthGate> {
 
   UserProfile? _profile;
   bool _loading = true;
+  bool _showSplash = true;
+  Timer? _splashTimer;
   String? _loadError;
 
   @override
   void initState() {
     super.initState();
+    _splashTimer = Timer(const Duration(milliseconds: 1200), () {
+      if (mounted) {
+        setState(() => _showSplash = false);
+      }
+    });
     if (SupabaseConfig.isConfigured) {
       _bootstrapSupabaseAndSession();
     } else {
@@ -94,29 +101,32 @@ class _AuthGateState extends State<AuthGate> {
 
   @override
   void dispose() {
+    _splashTimer?.cancel();
     _authSub?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    if (!SupabaseConfig.isConfigured) {
-      return const _SupabaseSetupNoticeScreen();
-    }
-
-    if (_loading) {
-      return const GlassScaffold(
+    if (_showSplash || _loading) {
+      return Scaffold(
+        backgroundColor: AppColors.brandOrange,
         body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              CircularProgressIndicator(color: AppColors.primary),
-              SizedBox(height: 16),
-              Text('Memuat sesi & peran pengguna...'),
-            ],
+          child: Text(
+            'EZPOS',
+            style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                  color: Colors.white,
+                  fontSize: 44,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 3,
+                ),
           ),
         ),
       );
+    }
+
+    if (!SupabaseConfig.isConfigured) {
+      return const _SupabaseSetupNoticeScreen();
     }
 
     if (_loadError != null && _profile == null) {
@@ -132,9 +142,20 @@ class _AuthGateState extends State<AuthGate> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.cloud_off_rounded,
-                        size: 44, color: AppColors.errorLight),
-                    const SizedBox(height: 12),
+                    Container(
+                      width: 64,
+                      height: 64,
+                      decoration: const BoxDecoration(
+                        color: AppColors.semanticErrorSoft,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.cloud_off_rounded,
+                        size: 32,
+                        color: AppColors.semanticError,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
                     Text(
                       'Gagal Memuat Profil',
                       style: Theme.of(context).textTheme.titleLarge,
@@ -226,12 +247,12 @@ class _SupabaseSetupNoticeScreen extends StatelessWidget {
                           width: 48,
                           height: 48,
                           decoration: BoxDecoration(
-                            color: AppColors.tertiary.withValues(alpha: 0.2),
+                            color: AppColors.semanticWarningSoft,
                             borderRadius: BorderRadius.circular(14),
                           ),
                           child: const Icon(
                             Icons.settings_ethernet_rounded,
-                            color: AppColors.tertiaryLight,
+                            color: AppColors.statusPendingText,
                           ),
                         ),
                         const SizedBox(width: 14),
@@ -255,7 +276,7 @@ class _SupabaseSetupNoticeScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: AppColors.bgCanvasDeep,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: AppColors.borderGlassSubtle),
+                        border: Border.all(color: AppColors.borderDefault),
                       ),
                       child: const SelectableText(
                         'File: lib/core/config/supabase_config.dart\n\n'
@@ -268,7 +289,7 @@ class _SupabaseSetupNoticeScreen extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: 'monospace',
                           fontSize: 12,
-                          color: AppColors.primaryTonal,
+                          color: AppColors.textPrimary,
                           height: 1.5,
                         ),
                       ),

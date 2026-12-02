@@ -56,7 +56,7 @@ class _AdminShellState extends State<AdminShell> {
     }
 
     return GlassNavigationShell(
-      appTitle: 'GlassPOS Admin',
+      appTitle: 'EZ POS Admin',
       roleLabel: 'Admin',
       userName: widget.profile.fullName,
       items: items,

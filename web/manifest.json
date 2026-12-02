@@ -1,11 +1,11 @@
 {
-    "name": "self_order_apps",
-    "short_name": "self_order_apps",
+    "name": "EZ POS",
+    "short_name": "EZ POS",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F36F21",
+    "theme_color": "#F36F21",
+    "description": "EZ POS — Aplikasi Pemesanan & Kasir Berbasis QR Code",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
