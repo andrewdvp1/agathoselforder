@@ -21,7 +21,7 @@ class GlassPosQrApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'GlassPOS QR — Self Order & Kasir QRIS',
+      title: 'EZ POS — Self Order & Kasir QRIS',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.lightTheme,

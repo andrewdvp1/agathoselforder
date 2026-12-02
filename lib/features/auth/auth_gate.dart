@@ -27,11 +27,18 @@ class _AuthGateState extends State<AuthGate> {
 
   UserProfile? _profile;
   bool _loading = true;
+  bool _showSplash = true;
+  Timer? _splashTimer;
   String? _loadError;
 
   @override
   void initState() {
     super.initState();
+    _splashTimer = Timer(const Duration(milliseconds: 1200), () {
+      if (mounted) {
+        setState(() => _showSplash = false);
+      }
+    });
     if (SupabaseConfig.isConfigured) {
       _bootstrapSupabaseAndSession();
     } else {
@@ -94,32 +101,32 @@ class _AuthGateState extends State<AuthGate> {
 
   @override
   void dispose() {
+    _splashTimer?.cancel();
     _authSub?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    if (!SupabaseConfig.isConfigured) {
-      return const _SupabaseSetupNoticeScreen();
-    }
-
-    if (_loading) {
-      return GlassScaffold(
+    if (_showSplash || _loading) {
+      return Scaffold(
+        backgroundColor: AppColors.brandOrange,
         body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const CircularProgressIndicator(color: AppColors.accentTerracotta),
-              const SizedBox(height: 16),
-              Text(
-                'Memuat sesi & peran pengguna...',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ],
+          child: Text(
+            'EZPOS',
+            style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                  color: Colors.white,
+                  fontSize: 44,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 3,
+                ),
           ),
         ),
       );
+    }
+
+    if (!SupabaseConfig.isConfigured) {
+      return const _SupabaseSetupNoticeScreen();
     }
 
     if (_loadError != null && _profile == null) {

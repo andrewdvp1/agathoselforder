@@ -74,7 +74,7 @@ class _KasirShellState extends State<KasirShell> {
     }
 
     return GlassNavigationShell(
-      appTitle: 'GlassPOS Kasir',
+      appTitle: 'EZ POS Kasir',
       roleLabel: 'Kasir',
       userName: widget.profile.fullName,
       items: items,

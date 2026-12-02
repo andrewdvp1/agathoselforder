@@ -13,6 +13,7 @@ class AppColors {
   static const Color onSlateMuted = Color(0xFFCBD8E0);
 
   // Action CTAs & Ignition Accents
+  static const Color brandOrange = Color(0xFFF36F21);
   static const Color ctaDark = Color(0xFF1F2933);
   static const Color ctaDarkHover = Color(0xFF2D3A46);
   static const Color accentTerracotta = Color(0xFFE85D3F);
